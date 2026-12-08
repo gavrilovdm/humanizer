@@ -78,8 +78,8 @@
 ## Как пользоваться
 
 ```bash
-uvx --from git+https://github.com/gavrilovdm/humanizer@v0.2.0 humanizer fix draft.md    # типографика на месте + отчёт
-uvx --from git+https://github.com/gavrilovdm/humanizer@v0.2.0 humanizer check draft.md  # только отчёт, код 1 при проблемах
+uvx --from git+https://github.com/gavrilovdm/humanizer@v0.3.0 humanizer fix draft.md    # типографика на месте + отчёт
+uvx --from git+https://github.com/gavrilovdm/humanizer@v0.3.0 humanizer check draft.md  # только отчёт, код 1 при проблемах
 ```
 
 Из Python: `from humanizer import humanize, check, ai_signs`.
