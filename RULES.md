@@ -42,6 +42,10 @@
   «The key is», «Stop X. Start Y.», «Let that sink in».
 - Хвосты на -ing с выводом: «..., highlighting the importance of ...».
 - Больше одного восклицательного знака.
+- Стрелки вместо слов: «intent → spec → plan → PR», «shadow mode → assist».
+  Юникодная стрелка (→ ⇒ ➜) — всегда; ASCII (`->`, `=>`) — от двух в строке,
+  одна бывает в коде. Опиши шаги словами: «сначала intent, потом spec и plan,
+  в конце PR».
 - Эмодзи ботов: 🚀 ✨ 🔥 💯 🎯 ✅ 👉.
 
 ## То же для русского текста (`ai_signs`)
@@ -57,6 +61,7 @@
 - Заходы-барабаны: «И вот что важно», «Вот в чём дело», «Результат?», «Ключ в том».
 - Хвосты с выводом: «..., что подчёркивает ...», «..., подчёркивая ...»,
   «..., что свидетельствует о ...».
+- Стрелки вместо слов: «заявка → очередь → исполнитель».
 
 Для русского без проверки кодом: пиши глаголами («сделал», «настроил»), а не
 отглагольными существительными («осуществление внедрения»), и говори «я», а не
@@ -73,8 +78,8 @@
 ## Как пользоваться
 
 ```bash
-uvx --from git+https://github.com/gavrilovdm/humanizer@v0.2.0 humanizer fix draft.md    # типографика на месте + отчёт
-uvx --from git+https://github.com/gavrilovdm/humanizer@v0.2.0 humanizer check draft.md  # только отчёт, код 1 при проблемах
+uvx --from git+https://github.com/gavrilovdm/humanizer@v0.3.0 humanizer fix draft.md    # типографика на месте + отчёт
+uvx --from git+https://github.com/gavrilovdm/humanizer@v0.3.0 humanizer check draft.md  # только отчёт, код 1 при проблемах
 ```
 
 Из Python: `from humanizer import humanize, check, ai_signs`.

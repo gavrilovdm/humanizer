@@ -73,6 +73,10 @@ _DRUMROLL_RU = re.compile(
 )
 #: Хвост «, что подчёркивает …» — пустой вывод в конце фразы.
 _ING_TAIL_RU = re.compile(r",\s*(?:что\s+)?(?:подч[её]ркива\w+|свидетельствует)\b", re.I)
+#: Стрелки вместо слов («intent → spec → plan → PR»). Юникодные стрелки с
+#: обычной клавиатуры не набрать — любая уже признак. ASCII-стрелка одна бывает
+#: в коде (`x => x * 2`), поэтому ловим только цепочку из двух в одной строке.
+_ARROWS = re.compile(r"[→⇒➔➜⟶⟹]|(?:->|=>)[^\n]{0,200}(?:->|=>)")
 _TYPOGRAPHY = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", " ": " "})
 _SMART = re.compile("[“”„‘’ …]")
 _DASH = re.compile("[—–]")
@@ -124,6 +128,8 @@ def ai_signs(text: str) -> list[str]:
         problems.append("хвост «, highlighting …»")
     if _ING_TAIL_RU.search(text):
         problems.append("хвост «, что подчёркивает …»")
+    if _ARROWS.search(text):
+        problems.append("стрелки вместо слов (A → B → C): опиши шаги словами")
     if text.count("!") > 1:
         problems.append("много восклицаний")
     return problems
