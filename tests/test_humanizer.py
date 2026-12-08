@@ -25,6 +25,10 @@ def test_humanize_keeps_paragraphs() -> None:
         ("Here's the thing: signals only help when the state graph is small.", "барабан"),
         ("We moved to signals last year, highlighting how much zone.js cost us.", "хвост"),
         ("Signals are great! We moved last year! Never going back to zone.js now.", "восклиц"),
+        ("A change goes intent → spec → plan → PR, a file in git at each step.", "стрелки"),
+        ("Shadow mode → operator assist, then partial autonomy.", "стрелки"),
+        ("Request -> queue -> worker, and the result goes back by webhook.", "стрелки"),
+        ("Заявка → очередь → исполнитель.", "стрелки"),
     ],
 )
 def test_ai_signs(text: str, problem: str) -> None:
@@ -33,6 +37,10 @@ def test_ai_signs(text: str, problem: str) -> None:
 
 def test_plain_text_passes() -> None:
     assert check("We moved to signals last year and the build got faster.") == []
+
+
+def test_single_ascii_arrow_in_code_passes() -> None:
+    assert ai_signs("Use `items.map(x => x * 2)` instead of a for loop here.") == []
 
 
 def test_bot_emoji() -> None:
